@@ -1,0 +1,30 @@
+import{A as e,C as t,D as n,M as r,S as i,_ as a,b as o,c as s,j as c,v as l,w as u,x as d}from"./index-C8RukFBV.js";import{playBrainGame as f}from"./brainGameView-DlrRip6K.js";var p=`brain-reels-arcade-bests`,m=`brain-reels-arcade-recent`,h=6;function g(e){let t=c(e);if(typeof t!=`object`||!t||Array.isArray(t))return{};let n={};for(let{id:e}of l){let r=t[e];if(Array.isArray(r)){let t=r.filter(e=>typeof e==`number`&&Number.isFinite(e)&&e>=0);t.length>0&&(n[e]=t.slice(-6))}}return n}function _(t,n){let i=g(e(m)),a=[...i[t]??[],n].slice(-6);return r(m,JSON.stringify({...i,[t]:a})),a}function v(e,t){let n=t.slice(0,-1);if(n.length<2)return``;let r=t[t.length-1],a=n.reduce((e,t)=>e+t,0)/n.length,s=o(e,Math.round(a*10)/10);return r===a?`Right on your average (${s}).`:i(e,r,a)?`📈 Better than your average (${s}).`:`Your average lately: ${s}.`}function y(e){let t=c(e);if(typeof t!=`object`||!t||Array.isArray(t))return{};let n={};for(let{id:e}of l){let r=t[e];typeof r==`number`&&Number.isFinite(r)&&r>=0&&(n[e]=r)}return n}function b(t,n){let a=y(e(p)),o=a[t]??null;return i(t,n,o)?(r(p,JSON.stringify({...a,[t]:n})),{best:n,newBest:o!==null}):{best:o,newBest:!1}}function x(e){return l.map(e=>e.id).filter(t=>e[t]!==void 0)}function S(e){return e===l.length?`🏆 All ${l.length} games played!`:e===0?`🎮 ${l.length} games to try`:`🎮 ${e} of ${l.length} games played`}var C={reaction:`⚡`,number:`🔢`,sequence:`🟪`,letters:`🔤`,snake:`🐍`,minesweeper:`💣`,minigolf:`⛳`,mahjong:`🀄`,memory:`🎴`,clash:`🌈`,math:`➗`,slide:`🧩`,aim:`👆`,hidden:`🙈`,pattern:`🔲`,whack:`🔨`,tower:`🗼`,switch:`💡`,sudoku:`🧮`,stacker:`🧱`,dodge:`☄️`,bricks:`🏓`,gems:`💎`,maze:`🌀`,picture:`🖼️`,pegs:`⚫`,shade:`🎨`,arrows:`⬅️`,dots:`🔵`,mirror:`🔄`,search:`🔍`,chase:`🔟`,symbols:`🔣`,fractions:`⚖️`,flood:`🌊`,beat:`🥁`,pairs:`🃏`,guess:`🔤`,rain:`🌧️`,nback:`🧠`,ten:`➕`,knight:`♞`,truefalse:`✅`,define:`📖`,unscramble:`🔀`,darts:`🎯`,line:`📏`,clock:`🕐`};function w(e,t=Math.random,n=[]){let r=l.map(e=>e.id).filter(t=>t!==e),i=r.filter(e=>!n.includes(e)),a=i.length>0?i:r;return a[Math.floor(t()*a.length)]}function T(e,r){let i=t()[e]?.lastPassed??null;return i===null?`In a gate, any first score passes and sets the bar.`:n(e,r,i)?`In a gate, that would pass. ✅`:`In a gate, that wouldn't pass yet.`}function E(t,n){let r=new AbortController,c=new AbortController;t.innerHTML=`
+    <main class="feed practice">
+      <section class="gate" role="region" aria-label="Brain games">
+        <div id="gate-card" class="gate-card"></div>
+      </section>
+      <button id="end-button" class="end-session" type="button">✕ Leave</button>
+    </main>
+  `;let m=t.querySelector(`#gate-card`);function h(){m.innerHTML=`
+      <p class="gate-label">🎮 Brain games</p>
+      <h2>Pick a game</h2>
+      <p class="hint">Free play: nothing to unlock, and your gate bars stay as they are.</p>
+      <button id="arcade-surprise" type="button">🎲 Surprise me</button>
+      <p class="arcade-progress"></p>
+      <div class="arcade-groups"></div>
+    `;let t=y(e(p)),n=x(t);m.querySelector(`.arcade-progress`).textContent=S(n.length);let r=e=>{let{name:r}=d(e),i=document.createElement(`button`);i.type=`button`,i.className=`secondary arcade-game`,i.dataset.game=e,i.textContent=`${C[e]} ${r}`;let a=t[e];if(a!==void 0){let t=document.createElement(`span`);t.className=`arcade-best`,t.textContent=a===0&&!d(e).lowerIsBetter?`✓ Played`:`Best: ${o(e,a)}`,i.append(t)}else if(n.length>0){let e=document.createElement(`span`);e.className=`arcade-new`,e.textContent=`✨ New`,i.append(e)}return i.addEventListener(`click`,()=>E(e)),i};m.querySelector(`.arcade-groups`).replaceChildren(...a.map(({title:e,games:t})=>{let n=document.createElement(`section`);n.className=`arcade-group`;let i=document.createElement(`h3`);i.textContent=e;let a=document.createElement(`div`);return a.className=`arcade-list`,a.append(...t.map(r)),n.append(i,a),n})),m.querySelector(`#arcade-surprise`).addEventListener(`click`,()=>E(w(g,Math.random,n)),{once:!0})}let g=null;function E(e){g=e,r.abort(),r=new AbortController;let t=AbortSignal.any([r.signal,c.signal]);f(m,e,t=>D(e,t),t,`Free play`)}function D(n,r){let{name:a}=d(n),c=y(e(p))[n]===void 0,{best:f,newBest:g}=b(n,r),S=_(n,r),w=x(y(e(p))).length,D=c?`🎮 First play! ${w} of ${l.length} games played.`:g?`🏆 New best!`:`Your best: ${o(n,f)}`;m.innerHTML=`
+      <p class="gate-label">${C[n]} ${a}</p>
+      <h2 class="gate-score">${o(n,r)}</h2>
+      <p class="hint arcade-way" ${u(n)===null?`hidden`:``}>${u(n)===`faster`?`Faster`:`Fewer`} is better</p>
+      <p class="arcade-result">${D}</p>
+      <div class="arcade-recent" ${S.length<2?`hidden`:``}>
+        <span class="arcade-recent-label">Last ${S.length} tries</span>
+        <ol class="arcade-recent-list" aria-label="Your last ${S.length} scores, oldest first"></ol>
+        <p class="arcade-trend"></p>
+      </div>
+      <p class="round-change"></p>
+      <div class="practice-actions">
+        <button id="arcade-again" type="button">Play again</button>
+        <button id="arcade-pick" class="secondary" type="button">Pick another game</button>
+      </div>
+    `,m.querySelector(`.round-change`).textContent=T(n,r);let O=S.reduce((e,t,r)=>i(n,S[e],t)?e:r,0);m.querySelector(`.arcade-recent-list`).replaceChildren(...S.map((e,t)=>{let n=document.createElement(`li`);return n.textContent=String(e),n.classList.toggle(`latest`,t===S.length-1),n.classList.toggle(`best`,t===O),n})),m.querySelector(`.arcade-trend`).textContent=v(n,S),m.querySelector(`#arcade-again`).addEventListener(`click`,()=>E(n),{once:!0}),m.querySelector(`#arcade-pick`).addEventListener(`click`,h,{once:!0}),m.querySelector(`#arcade-again`).focus(),g&&s(t)}t.querySelector(`#end-button`).addEventListener(`click`,()=>{c.abort(),n()}),h()}export{h as RECENT_KEPT,T as describeFreePlayScore,S as describePlayed,v as describeRecentTrend,y as parseArcadeBests,g as parseArcadeRecent,x as playedGames,b as recordArcadeScore,_ as recordRecentScore,E as showArcadeScreen,w as surpriseGame};
