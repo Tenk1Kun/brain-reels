@@ -5,6 +5,18 @@
 const CACHE = "brain-reels-v1";
 const APP_SHELL = ["./", "./index.html", "./icon.svg", "./manifest.webmanifest"];
 
+/** Built files kept: a build has about 7, so this is the last few builds' worth. */
+const BUILT_FILES_KEPT = 24;
+
+/**
+ * Every deploy's files have new names, so old builds' files would pile up on the device. The cache
+ * lists its files oldest first, and one fetched again moves to the end.
+ */
+async function dropOldBuilds(cache) {
+  const built = (await cache.keys()).filter((request) => new URL(request.url).pathname.includes("/assets/"));
+  await Promise.all(built.slice(0, Math.max(0, built.length - BUILT_FILES_KEPT)).map((request) => cache.delete(request)));
+}
+
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(APP_SHELL)));
   self.skipWaiting();
@@ -30,8 +42,11 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE).then((cache) => cache.put("./index.html", copy));
+          // Not an error page (GitHub having trouble): offline would then show that instead of the app.
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE).then((cache) => cache.put("./index.html", copy));
+          }
           return response;
         })
         .catch(() => caches.match("./index.html")),
@@ -45,7 +60,7 @@ self.addEventListener("fetch", (event) => {
         .then((response) => {
           if (response.ok) {
             const copy = response.clone();
-            caches.open(CACHE).then((cache) => cache.put(request, copy));
+            caches.open(CACHE).then((cache) => cache.put(request, copy).then(() => dropOldBuilds(cache)));
           }
           return response;
         })
