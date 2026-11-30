@@ -1,4 +1,4 @@
-import{A as e,C as t,D as n,O as r,S as i,_ as a,a as o,c as s,d as c,f as l,g as u,h as d,j as f,l as p,m,n as h,o as g,p as _,s as v,t as y,u as b,v as x,x as S}from"./index-Rwg1qMGr.js";function C(e,t=Math.random,n=.3){for(let r=0;r<50;r++){let r={x:t(),y:t()};if(Math.hypot(r.x-e.x,r.y-e.y)>=n)return r}return{x:+(e.x<.5),y:+(e.y<.5)}}var w=44;function T(e,t,n,r){let{later:i}=$(r);e.innerHTML=`
+import{A as e,C as t,D as n,O as r,S as i,_ as a,a as o,c as s,d as c,f as l,g as u,h as d,j as f,l as p,m,n as h,o as g,p as _,s as v,t as y,u as b,v as x,x as S}from"./index-B6QTBsdu.js";function C(e,t=Math.random,n=.3){for(let r=0;r<50;r++){let r={x:t(),y:t()};if(Math.hypot(r.x-e.x,r.y-e.y)>=n)return r}return{x:+(e.x<.5),y:+(e.y<.5)}}var w=44;function T(e,t,n,r){let{later:i}=$(r);e.innerHTML=`
     ${t(`Tap 15 targets as fast as you can`)}
     <p class="game-status" aria-live="polite">Tap the target to start.</p>
     <div class="aim-area"><button type="button" class="aim-target" aria-label="Target">🎯</button></div>
